@@ -246,8 +246,8 @@ $('themeToggle').addEventListener('click', () => {
  * 6. TABS (accessible: click + arrow keys)
  * ======================================================================= */
 const tabs = [...document.querySelectorAll('[role="tab"]')];
-const TAB_ON = ['border-sky-600', 'text-sky-700', 'dark:border-cyan-400', 'dark:text-cyan-300'];
-const TAB_OFF = ['border-transparent', 'text-slate-500', 'hover:text-slate-800', 'dark:text-slate-400', 'dark:hover:text-slate-200'];
+const TAB_ON = ['border-pine-600', 'text-pine-700', 'dark:border-pine-400', 'dark:text-pine-300'];
+const TAB_OFF = ['border-transparent', 'text-birch-600', 'hover:text-birch-900', 'dark:text-birch-400', 'dark:hover:text-birch-100'];
 const TAB_NAMES = new Set(['single', 'bulk']);
 
 /**
@@ -288,16 +288,16 @@ const singleInput = $('singleInput');
 let singleResult = analyze('');
 
 const BANNER = Object.freeze({
-  neutral: 'border-slate-200 bg-slate-50 text-slate-600 dark:border-slate-700 dark:bg-slate-800/50 dark:text-slate-300',
-  info: 'border-cyan-200 bg-cyan-50 text-cyan-900 dark:border-cyan-500/30 dark:bg-cyan-500/10 dark:text-cyan-100',
-  success: 'border-emerald-200 bg-emerald-50 text-emerald-900 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-100',
-  danger: 'border-red-200 bg-red-50 text-red-900 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-100',
-  warning: 'border-amber-200 bg-amber-50 text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-100',
+  neutral: 'border-birch-200 bg-birch-100 text-birch-700 dark:border-birch-700 dark:bg-birch-800/50 dark:text-birch-300',
+  info: 'border-fjord-200 bg-fjord-50 text-fjord-900 dark:border-fjord-500/30 dark:bg-fjord-500/10 dark:text-fjord-100',
+  success: 'border-pine-200 bg-pine-50 text-pine-900 dark:border-pine-500/30 dark:bg-pine-500/10 dark:text-pine-100',
+  danger: 'border-lingon-200 bg-lingon-50 text-lingon-900 dark:border-lingon-500/30 dark:bg-lingon-500/10 dark:text-lingon-100',
+  warning: 'border-cloud-200 bg-cloud-50 text-cloud-900 dark:border-cloud-500/30 dark:bg-cloud-500/10 dark:text-cloud-100',
 });
 const INPUT_STATE = Object.freeze({
-  valid: ['border-emerald-500!', 'focus:ring-emerald-500/20!'],
-  invalid: ['border-red-500!', 'focus:ring-red-500/20!'],
-  error: ['border-amber-500!', 'focus:ring-amber-500/20!'],
+  valid: ['border-pine-500!', 'focus:ring-pine-500/20!'],
+  invalid: ['border-lingon-500!', 'focus:ring-lingon-500/20!'],
+  error: ['border-cloud-500!', 'focus:ring-cloud-500/20!'],
 });
 
 const banner = (tone, iconName, title, ...body) =>
@@ -318,10 +318,10 @@ function renderStatus(r) {
     case 'empty':
       return banner('neutral', 'info', 'Waiting for input', 'Type a container number such as ', mono('CSQU3054383', 'font-mono font-semibold'), '.');
     case 'incomplete': {
-      const bar = h('div', { class: 'h-full rounded-full bg-cyan-500 transition-all' });
+      const bar = h('div', { class: 'h-full rounded-full bg-fjord-500 transition-all' });
       bar.style.width = `${len * 10}%`; // CSSOM property (allowed by CSP), not a style attribute string
       return banner('neutral', 'info', `${len} of 10 characters`,
-        h('div', { class: 'mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700' }, bar));
+        h('div', { class: 'mt-2 h-1.5 w-full overflow-hidden rounded-full bg-birch-200 dark:bg-birch-700' }, bar));
     }
     case 'error':
       return banner('warning', 'warn', 'Format error',
@@ -341,43 +341,43 @@ function renderStatus(r) {
 
 /** Painted-marking plate: owner+category, serial, boxed check digit. */
 function renderPlate(r) {
-  const slot = (ch, cls = '') => (ch ? h('span', { class: cls }, ch) : h('span', { class: 'text-white/15' }, '·'));
+  const slot = (ch, cls = '') => (ch ? h('span', { class: cls }, ch) : h('span', { class: 'text-birch-400 dark:text-birch-600' }, '·'));
   const chars = [...r.code.slice(0, 10)];
   const group = (from, to) => h('span', { class: 'tracking-[0.12em]' },
     Array.from({ length: to - from }, (_, i) => slot(chars[from + i])));
 
   let digit = r.check;
-  let box = 'border-white/60';
+  let box = 'border-pine-600/70 dark:border-pine-400/70';
   let digitCls = '';
-  if (r.status === 'computed') { digit = String(r.expected); box = 'border-dashed border-cyan-400'; digitCls = 'text-cyan-300 pop'; }
-  if (r.status === 'valid') { box = 'border-emerald-400'; digitCls = 'text-emerald-300 pop'; }
-  if (r.status === 'invalid') { box = 'border-red-400'; digitCls = 'text-red-300 line-through decoration-2'; }
+  if (r.status === 'computed') { digit = String(r.expected); box = 'border-dashed border-fjord-600 bg-fjord-50 ring-fjord-100 dark:border-fjord-400 dark:bg-fjord-950 dark:ring-fjord-900'; digitCls = 'text-fjord-700 dark:text-fjord-200 pop'; }
+  if (r.status === 'valid') { box = 'border-pine-600 bg-pine-50 ring-pine-100 dark:border-pine-400 dark:bg-pine-950 dark:ring-pine-900'; digitCls = 'text-pine-700 dark:text-pine-200 pop'; }
+  if (r.status === 'invalid') { box = 'border-lingon-600 bg-lingon-50 ring-lingon-100 dark:border-lingon-400 dark:bg-lingon-950 dark:ring-lingon-900'; digitCls = 'text-lingon-700 dark:text-lingon-200 line-through decoration-2'; }
 
   return [
     group(0, 4),
     group(4, 10),
-    h('span', { class: `inline-grid min-w-[1.4em] place-items-center rounded-md border-[3px] px-1.5 ${box}` }, slot(digit, digitCls)),
-    r.status === 'invalid' ? h('span', { class: 'text-xl font-bold text-emerald-300 sm:text-2xl' }, `→ ${r.expected}`) : null,
+    h('span', { class: `inline-grid min-w-[1.4em] place-items-center rounded-lg border-2 px-1.5 ring-4 ring-transparent ${box}` }, slot(digit, digitCls)),
+    r.status === 'invalid' ? h('span', { class: 'text-xl font-semibold text-pine-700 dark:text-pine-300 sm:text-2xl' }, `→ ${r.expected}`) : null,
   ].filter(Boolean);
 }
 
 const CARD_TONE = Object.freeze({
-  idle: 'border-slate-200 dark:border-slate-700/80',
-  ok: 'border-cyan-300 bg-cyan-50/50 dark:border-cyan-500/40 dark:bg-cyan-500/5',
-  valid: 'border-emerald-300 bg-emerald-50/60 dark:border-emerald-500/40 dark:bg-emerald-500/5',
-  invalid: 'border-red-300 bg-red-50/60 dark:border-red-500/40 dark:bg-red-500/5',
-  error: 'border-amber-300 bg-amber-50/60 dark:border-amber-500/40 dark:bg-amber-500/5',
+  idle: 'border-birch-200 bg-birch-50 dark:border-birch-800 dark:bg-birch-900',
+  ok: 'border-fjord-300 bg-fjord-50/50 dark:border-fjord-500/40 dark:bg-fjord-500/5',
+  valid: 'border-pine-300 bg-pine-50/60 dark:border-pine-500/40 dark:bg-pine-500/5',
+  invalid: 'border-lingon-300 bg-lingon-50/60 dark:border-lingon-500/40 dark:bg-lingon-500/5',
+  error: 'border-cloud-300 bg-cloud-50/60 dark:border-cloud-500/40 dark:bg-cloud-500/5',
 });
 
 function card({ label, hint, value, size, state, note }) {
   const placeholder = '_'.repeat(Math.max(0, size - value.length));
   return h('div', { class: `rounded-xl border p-4 transition ${CARD_TONE[state]}` },
     h('div', { class: 'flex items-center justify-between gap-2' },
-      h('p', { class: 'text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400' }, label),
-      h('span', { class: 'hidden font-mono text-[10px] text-slate-600 dark:text-slate-400 xl:inline' }, hint)),
-    h('p', { class: 'mt-2 font-mono text-2xl font-extrabold tracking-[0.15em] text-slate-900 dark:text-white' },
-      value, h('span', { class: 'text-slate-500 dark:text-slate-400', 'aria-hidden': 'true' }, placeholder)),
-    h('p', { class: 'mt-1 min-h-[1rem] text-xs text-slate-500 dark:text-slate-400' }, note || ' '));
+      h('p', { class: 'text-[11px] font-semibold uppercase tracking-wider text-birch-500 dark:text-birch-400' }, label),
+      h('span', { class: 'hidden font-mono text-[10px] text-birch-600 dark:text-birch-400 xl:inline' }, hint)),
+    h('p', { class: 'mt-2 font-mono text-2xl font-bold tracking-[0.15em] text-birch-900 dark:text-birch-50' },
+      value, h('span', { class: 'text-birch-500 dark:text-birch-400', 'aria-hidden': 'true' }, placeholder)),
+    h('p', { class: 'mt-1 min-h-[1rem] text-xs text-birch-500 dark:text-birch-400' }, note || ' '));
 }
 
 function renderBreakdown(r) {
@@ -402,24 +402,24 @@ function renderSteps(calc) {
   const fmt = (n) => n.toLocaleString('en-US');
   const th = (text, cls = 'pb-2 pr-4 font-semibold') => h('th', { class: cls }, text);
   const rows = calc.steps.map((s) =>
-    h('tr', { class: 'border-b border-slate-100 last:border-0 dark:border-slate-800' },
-      h('td', { class: 'py-1.5 pr-4 text-slate-600 dark:text-slate-400' }, String(s.position)),
-      h('td', { class: 'py-1.5 pr-4 font-bold text-slate-900 dark:text-white' }, s.char),
+    h('tr', { class: 'border-b border-birch-100 last:border-0 dark:border-birch-800' },
+      h('td', { class: 'py-1.5 pr-4 text-birch-600 dark:text-birch-400' }, String(s.position)),
+      h('td', { class: 'py-1.5 pr-4 font-bold text-birch-900 dark:text-birch-50' }, s.char),
       h('td', { class: 'py-1.5 pr-4' }, String(s.value)),
-      h('td', { class: 'whitespace-nowrap py-1.5 pr-4 text-slate-500' },
+      h('td', { class: 'whitespace-nowrap py-1.5 pr-4 text-birch-500' },
         '× 2', h('sup', {}, String(s.position - 1)), h('span', { class: 'hidden sm:inline' }, ` = ${s.weight}`)),
       h('td', { class: 'py-1.5 text-right font-semibold' }, fmt(s.product))));
 
   return [
     h('table', { class: 'tabular mt-3 w-full font-mono text-xs sm:text-sm' },
-      h('thead', { class: 'text-left text-[11px] uppercase tracking-wider text-slate-600 dark:text-slate-400' },
+      h('thead', { class: 'text-left text-[11px] uppercase tracking-wider text-birch-600 dark:text-birch-400' },
         h('tr', {}, th('Pos'), th('Char'), th('Value'), th('Weight'), th('Product', 'pb-2 text-right font-semibold'))),
       h('tbody', {}, rows)),
-    h('div', { class: 'tabular mt-3 grid gap-2 rounded-lg bg-slate-50 p-3 font-mono text-sm dark:bg-slate-800/60 sm:grid-cols-3' },
+    h('div', { class: 'tabular mt-3 grid gap-2 rounded-lg bg-birch-50 p-3 font-mono text-sm dark:bg-birch-800/60 sm:grid-cols-3' },
       h('div', {}, 'Sum = ', h('b', {}, fmt(calc.sum))),
       h('div', {}, `${fmt(calc.sum)} mod 11 = `, h('b', {}, String(calc.remainder))),
-      h('div', {}, 'Check digit = ', h('b', { class: 'text-sky-700 dark:text-cyan-400' }, String(calc.digit)),
-        calc.remainder === 10 ? h('span', { class: 'text-xs text-slate-500' }, ' (10 → 0)') : null)),
+      h('div', {}, 'Check digit = ', h('b', { class: 'text-pine-700 dark:text-pine-300' }, String(calc.digit)),
+        calc.remainder === 10 ? h('span', { class: 'text-xs text-birch-500' }, ' (10 → 0)') : null)),
   ];
 }
 
@@ -476,10 +476,10 @@ let bulkRows = [];
 let bulkFilter = 'all';
 
 const BULK_STATUS = Object.freeze({
-  valid: { label: 'Valid', badge: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300' },
-  invalid: { label: 'Invalid', badge: 'bg-red-100 text-red-800 dark:bg-red-500/15 dark:text-red-300' },
-  computed: { label: 'Missing digit', badge: 'bg-cyan-100 text-cyan-800 dark:bg-cyan-500/15 dark:text-cyan-300' },
-  malformed: { label: 'Malformed', badge: 'bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300' },
+  valid: { label: 'Valid', badge: 'bg-pine-100 text-pine-800 dark:bg-pine-500/15 dark:text-pine-300' },
+  invalid: { label: 'Invalid', badge: 'bg-lingon-100 text-lingon-800 dark:bg-lingon-500/15 dark:text-lingon-300' },
+  computed: { label: 'Missing digit', badge: 'bg-fjord-100 text-fjord-800 dark:bg-fjord-500/15 dark:text-fjord-300' },
+  malformed: { label: 'Malformed', badge: 'bg-cloud-100 text-cloud-800 dark:bg-cloud-500/15 dark:text-cloud-300' },
 });
 const FILTERS = Object.freeze([['all', 'All'], ['valid', 'Valid'], ['invalid', 'Invalid'], ['computed', 'Missing'], ['malformed', 'Malformed']]);
 const FILTER_KEYS = new Set(FILTERS.map(([k]) => k));
@@ -521,59 +521,59 @@ function runBulk() {
 }
 
 function statCard(label, n, color) {
-  return h('div', { class: 'rounded-xl border border-slate-200 p-3 dark:border-slate-700/80' },
-    h('p', { class: 'text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400' }, label),
+  return h('div', { class: 'rounded-xl border border-birch-200 p-3 dark:border-birch-800' },
+    h('p', { class: 'text-[11px] font-semibold uppercase tracking-wider text-birch-500 dark:text-birch-400' }, label),
     h('p', { class: `tabular mt-1 text-2xl font-extrabold ${color}` }, String(n)));
 }
 
 function bulkRow(r) {
   const st = BULK_STATUS[r.status];
-  const dash = () => h('span', { class: 'text-slate-600 dark:text-slate-400' }, '—');
+  const dash = () => h('span', { class: 'text-birch-600 dark:text-birch-400' }, '—');
 
   let digitCell = dash();
-  if (r.status === 'valid') digitCell = h('span', { class: 'font-bold text-emerald-700 dark:text-emerald-400' }, r.check);
-  if (r.status === 'invalid') digitCell = [h('span', { class: 'text-red-700 line-through dark:text-red-400' }, r.check), ' → ', h('span', { class: 'font-bold text-emerald-700 dark:text-emerald-400' }, String(r.expected))];
-  if (r.status === 'computed') digitCell = ['+ ', h('span', { class: 'font-bold text-cyan-700 dark:text-cyan-400' }, String(r.expected))];
+  if (r.status === 'valid') digitCell = h('span', { class: 'font-bold text-pine-700 dark:text-pine-400' }, r.check);
+  if (r.status === 'invalid') digitCell = [h('span', { class: 'text-lingon-700 line-through dark:text-lingon-400' }, r.check), ' → ', h('span', { class: 'font-bold text-pine-700 dark:text-pine-400' }, String(r.expected))];
+  if (r.status === 'computed') digitCell = ['+ ', h('span', { class: 'font-bold text-fjord-700 dark:text-fjord-400' }, String(r.expected))];
 
-  return h('tr', { class: 'hover:bg-slate-50/70 dark:hover:bg-slate-800/40' },
-    h('td', { class: 'tabular px-4 py-3 text-slate-600 dark:text-slate-400' }, String(r.index)),
+  return h('tr', { class: 'hover:bg-birch-100/70 dark:hover:bg-birch-800/40' },
+    h('td', { class: 'tabular px-4 py-3 text-birch-600 dark:text-birch-400' }, String(r.index)),
     // Raw input is echoed ONLY as a Text node (bounded + printable) → payloads like <img onerror> render inert.
-    h('td', { class: 'break-all px-4 py-3 font-mono font-semibold text-slate-900 dark:text-white' },
+    h('td', { class: 'break-all px-4 py-3 font-mono font-semibold text-birch-900 dark:text-birch-50' },
       r.display,
-      r.duplicate ? h('span', { class: 'ml-1.5 rounded bg-slate-200 px-1.5 py-0.5 font-sans text-[10px] font-semibold uppercase text-slate-600 dark:bg-slate-700 dark:text-slate-300', title: 'Appears more than once' }, 'dup') : null),
+      r.duplicate ? h('span', { class: 'ml-1.5 rounded bg-birch-200 px-1.5 py-0.5 font-sans text-[10px] font-semibold uppercase text-birch-600 dark:bg-birch-700 dark:text-birch-300', title: 'Appears more than once' }, 'dup') : null),
     h('td', { class: 'px-4 py-3' },
       h('span', { class: `inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold ${st.badge}` }, st.label),
-      r.reason ? h('p', { class: 'mt-1 max-w-[16rem] text-xs text-slate-500 dark:text-slate-400' }, r.reason) : null),
+      r.reason ? h('p', { class: 'mt-1 max-w-[16rem] text-xs text-birch-500 dark:text-birch-400' }, r.reason) : null),
     h('td', { class: 'px-4 py-3 font-mono' }, digitCell),
     h('td', { class: 'px-4 py-3 font-mono font-semibold' }, r.corrected ? pretty(r.corrected) : dash()),
     h('td', { class: 'px-4 py-3 text-right' },
       // data-copy only ever holds a validated [A-Z]{4}[0-9]{7} value.
       r.corrected ? h('button', {
         type: 'button', 'data-copy': r.corrected, title: 'Copy', 'aria-label': `Copy ${r.corrected}`,
-        class: 'rounded-md p-1.5 text-slate-600 transition hover:bg-slate-100 hover:text-sky-700 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-cyan-400',
+        class: 'rounded-md p-1.5 text-birch-600 transition hover:bg-birch-100 hover:text-pine-700 dark:text-birch-400 dark:hover:bg-birch-800 dark:hover:text-pine-300',
       }, icon('copy', 'h-4 w-4', 2)) : null));
 }
 
 function renderBulk() {
   const count = (s) => bulkRows.filter((r) => r.status === s).length;
   $('bulkStats').replaceChildren(
-    statCard('Total', bulkRows.length, 'text-slate-900 dark:text-white'),
-    statCard('Valid', count('valid'), 'text-emerald-700 dark:text-emerald-400'),
-    statCard('Invalid', count('invalid'), 'text-red-600 dark:text-red-400'),
-    statCard('Missing digit', count('computed'), 'text-cyan-700 dark:text-cyan-400'),
-    statCard('Malformed', count('malformed'), 'text-amber-700 dark:text-amber-400'));
+    statCard('Total', bulkRows.length, 'text-birch-900 dark:text-birch-50'),
+    statCard('Valid', count('valid'), 'text-pine-700 dark:text-pine-400'),
+    statCard('Invalid', count('invalid'), 'text-lingon-600 dark:text-lingon-400'),
+    statCard('Missing digit', count('computed'), 'text-fjord-700 dark:text-fjord-400'),
+    statCard('Malformed', count('malformed'), 'text-cloud-700 dark:text-cloud-400'));
 
   $('bulkFilters').replaceChildren(...FILTERS.map(([key, label]) => h('button', {
     type: 'button', 'data-filter': key, 'aria-pressed': String(bulkFilter === key),
     class: `rounded-md px-3 py-1.5 text-xs font-semibold transition ${bulkFilter === key
-      ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-700 dark:text-white'
-      : 'text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-slate-100'}`,
+      ? 'bg-birch-50 text-birch-900 shadow-sm dark:bg-birch-700 dark:text-birch-50'
+      : 'text-birch-700 hover:text-birch-900 dark:text-birch-300 dark:hover:text-birch-100'}`,
   }, label)));
 
   const visible = bulkRows.filter((r) => bulkFilter === 'all' || r.status === bulkFilter);
   $('bulkBody').replaceChildren(...(visible.length
     ? visible.map(bulkRow)
-    : [h('tr', {}, h('td', { colspan: 6, class: 'px-4 py-8 text-center text-sm text-slate-600 dark:text-slate-400' }, 'No entries in this category.'))]));
+    : [h('tr', {}, h('td', { colspan: 6, class: 'px-4 py-8 text-center text-sm text-birch-600 dark:text-birch-400' }, 'No entries in this category.'))]));
 }
 
 /**

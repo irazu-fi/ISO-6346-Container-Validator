@@ -21,18 +21,86 @@
 /* Class-based dark mode, toggled in memory (no storage). */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/*
+ * Nordic palette. Muted, nature-derived tones on a warm linen background.
+ * Every text/background pair used by the UI meets WCAG 2.2 AA (4.5:1 for
+ * text, 3:1 for input borders); ratios were checked when the palette was set.
+ *   birch      warm neutral (page, surfaces, text)
+ *   pine       primary accent and "valid"
+ *   fjord      information and "missing digit"
+ *   lingon     lingonberry red, "invalid"
+ *   cloudberry ochre, "format error / malformed"
+ */
 @theme {
   --font-sans: "Inter", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", "OCR B", ui-monospace, monospace;
-  --color-navy: #0f172a;
-  --color-navy-900: #0b1222;
-  --color-ocean: #0284c7;
+
+  --color-birch-50: #faf8f4;
+  --color-birch-100: #f1eee7;
+  --color-birch-200: #e2ddd2;
+  --color-birch-300: #cdc6b8;
+  --color-birch-400: #8f887b;
+  --color-birch-500: #706a5e;
+  --color-birch-600: #59544a;
+  --color-birch-700: #45413a;
+  --color-birch-800: #2e2b27;
+  --color-birch-900: #1f1d1a;
+  --color-birch-950: #151412;
+
+  --color-pine-50: #eef4f0;
+  --color-pine-100: #dbe9e0;
+  --color-pine-200: #b7d2c2;
+  --color-pine-300: #8bb59d;
+  --color-pine-400: #62977a;
+  --color-pine-500: #467c61;
+  --color-pine-600: #36654f;
+  --color-pine-700: #2c5442;
+  --color-pine-800: #244436;
+  --color-pine-900: #1d372c;
+  --color-pine-950: #10211a;
+
+  --color-fjord-50: #eef3f7;
+  --color-fjord-100: #dae6ee;
+  --color-fjord-200: #b7cddb;
+  --color-fjord-300: #8cafc4;
+  --color-fjord-400: #6492ab;
+  --color-fjord-500: #487891;
+  --color-fjord-600: #386076;
+  --color-fjord-700: #2f4f61;
+  --color-fjord-800: #284251;
+  --color-fjord-900: #213642;
+  --color-fjord-950: #14222b;
+
+  --color-lingon-50: #fbf1ef;
+  --color-lingon-100: #f6dfdb;
+  --color-lingon-200: #ecbdb6;
+  --color-lingon-300: #de958b;
+  --color-lingon-400: #cb6e62;
+  --color-lingon-500: #b25045;
+  --color-lingon-600: #973e35;
+  --color-lingon-700: #7d322b;
+  --color-lingon-800: #642923;
+  --color-lingon-900: #50221e;
+  --color-lingon-950: #2d110e;
+
+  --color-cloud-50: #fbf5ea;
+  --color-cloud-100: #f5e7cb;
+  --color-cloud-200: #eacf98;
+  --color-cloud-300: #ddb165;
+  --color-cloud-400: #cd963e;
+  --color-cloud-500: #b17b29;
+  --color-cloud-600: #93631f;
+  --color-cloud-700: #774f1b;
+  --color-cloud-800: #5f4018;
+  --color-cloud-900: #4c3415;
+  --color-cloud-950: #2a1b09;
 }
 
 /* Tailwind v4 defaults borders to currentColor; keep the v3 look. */
 @layer base {
-  *, ::before, ::after { border-color: var(--color-slate-200); }
+  *, ::before, ::after { border-color: var(--color-birch-200); }
   button:not(:disabled) { cursor: pointer; }
+  ::selection { background: var(--color-pine-200); color: var(--color-birch-900); }
 }
 
 /*
@@ -44,13 +112,6 @@
  */
 html:not(.unframed) body > :not(noscript) { display: none !important; }
 
-/* Corrugated steel look for the hero (vertical ridges like a container wall) */
-.ridges {
-  background-image:
-    repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 14px, rgba(0,0,0,.18) 14px 16px, rgba(255,255,255,0) 16px 30px),
-    radial-gradient(1200px 400px at 20% -10%, rgba(6,182,212,.25), transparent 60%),
-    radial-gradient(900px 400px at 100% 0%, rgba(2,132,199,.30), transparent 60%);
-}
 .tabular { font-variant-numeric: tabular-nums; }
 
 @keyframes pop { 0% { transform: scale(.85); opacity: .4 } 60% { transform: scale(1.08) } 100% { transform: scale(1); opacity: 1 } }
@@ -77,14 +138,15 @@ html:not(.unframed) body > :not(noscript) { display: none !important; }
   html, body { background: #fff !important; font-size: 11pt; }
 
   /* Interactive controls and decorative chrome */
-  header nav, [role="tablist"], #themeToggle, #copySingle, #clearSingle, #exampleBtn,
+  body > header, [role="tablist"], #themeToggle, #copySingle, #clearSingle, #exampleBtn,
   #bulkInput, #runBulk, #sampleBulk, #clearBulk, #bulkFilters, #copyCsv, #downloadCsv,
   #copyCorrected, #bulkBody button, #toast, kbd, .ml-auto, footer a[aria-label],
   [role="tabpanel"] label[for="bulkInput"], #bulkCount, [data-action="apply-fix"], #help { display: none !important; }
 
   /* Layout: undo the overlapping card and keep sections whole */
-  main { margin-top: 0 !important; padding-bottom: 0 !important; }
-  header > div { padding-bottom: 8mm !important; }
+  main { padding-bottom: 0 !important; }
+  main > div:first-child { padding-top: 0 !important; padding-bottom: 6mm !important; }
+  main > div:first-child > span:first-child { border: 0.5pt solid #000 !important; }
   section, .rounded-xl, .rounded-2xl { border-color: #777 !important; }
   .rounded-xl, tr, details, #plate, section[aria-labelledby="how-title"] { break-inside: avoid; }
   h1, h2 { break-after: avoid; }
