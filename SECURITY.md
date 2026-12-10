@@ -22,7 +22,7 @@ ContainerCheck runs entirely in the browser. It has no backend, no accounts and 
 
 ## Accepted risks
 
-Reviewed: 2026-11-10 · Owner: José Oldemar Chaves Urbina · Next review: when a patched release is published, or by 2027-02-10 at the latest.
+Reviewed: 2026-12-10 · Owner: José Oldemar Chaves Urbina · Next review: when a patched release is published, or by 2027-02-10 at the latest.
 
 | Advisory | Package | Severity | Where it is used | Decision |
 |---|---|---|---|---|
@@ -35,7 +35,9 @@ Reviewed: 2026-11-10 · Owner: José Oldemar Chaves Urbina · Next review: when 
 - **The deploy gate is unaffected.** It fails only on high or critical advisories (`npm audit --audit-level=high`).
 - **The only other way to remove it** is to drop the PWA (offline support and install), which changes behaviour for users. Not worth it for a low-severity, build-time issue.
 
-**Related mitigation:** `package.json` overrides `glob` inside `workbox-build` (`^14.0.2`). This fixes the moderate advisories for `glob` (GHSA-3g3m-2fjr-6pw4) and `minimatch` (GHSA-g3hv-75wg-m249). The newer `glob` requires Node.js ≥ 20.
+**Related mitigation:** `package.json` overrides `glob` inside `workbox-build` (`^14.0.2`). This fixes the moderate advisories for `glob` (GHSA-3g3m-2fjr-6pw4) and `minimatch` (GHSA-g3hv-75wg-m249). The newer `glob` requires Node.js ≥ 20. On 2026-12-10, `npm audit fix` updated `glob` (14.0.9), `minimatch` (11.0.12) and `terser` (5.51.4), all build-time only, to clear new advisories (1 high, 2 moderate); `npm audit` then reported 0 vulnerabilities.
+
+**Status on 2026-12-10:** `npm audit` no longer reports the `deepmerge` advisory. It is still listed on GitHub as *unreviewed*, with no package or patched version mapped, and `deepmerge` 4.3.1 is still in the dependency tree. This entry therefore stays until a fixed version exists or the advisory is withdrawn.
 
 **Re-evaluate** when `deepmerge`, `@rollup/plugin-node-resolve` or `workbox-build` publish a fix. Then remove this entry and run `npm audit` again.
 

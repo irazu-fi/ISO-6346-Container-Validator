@@ -12,13 +12,13 @@
 
 🔗 **[containercheck.app](https://containercheck.app/)**
 
-<img src="https://img.shields.io/badge/ISO-6346-0284c7" alt="ISO 6346">
+<img src="https://img.shields.io/badge/ISO-6346-2c5442" alt="ISO 6346">
 <img src="https://img.shields.io/badge/JavaScript-ES2022-f7df1e?logo=javascript&logoColor=black" alt="Vanilla JavaScript">
 <img src="https://img.shields.io/badge/Tailwind_CSS-4-06b6d4?logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4">
 <img src="https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white" alt="Vite 6">
 <img src="https://img.shields.io/badge/Cloudflare-Workers-f38020?logo=cloudflare&logoColor=white" alt="Cloudflare Workers">
-<img src="https://img.shields.io/badge/CSP-strict_%2B_Trusted_Types-0f172a" alt="Strict CSP">
-<img src="https://img.shields.io/badge/WCAG-2.2_AA-16a34a" alt="WCAG 2.2 AA">
+<img src="https://img.shields.io/badge/CSP-strict_%2B_Trusted_Types-1f1d1a" alt="Strict CSP">
+<img src="https://img.shields.io/badge/WCAG-2.2_AA-36654f" alt="WCAG 2.2 AA">
 <img src="https://img.shields.io/badge/License-MIT-green" alt="MIT License">
 
 </div>
@@ -37,6 +37,20 @@
 - **Built-in help:** user guidance lives in the app itself, in the *How to use* section of the page, so this repository carries no separate manual.
 - **Private by design:** everything runs in the browser, with no backend, cookies, analytics or storage. Installable as a PWA and works offline.
 
+## Design
+
+A calm, Nordic look: a warm linen background, soft borders and a muted palette taken from nature. The tokens live in `src/styles.css` (`@theme`):
+
+| Token | Role |
+|---|---|
+| `birch` | Warm neutrals: page, surfaces and text |
+| `pine` | Primary accent and *valid* |
+| `fjord` | Information and *missing digit* |
+| `lingon` | *Invalid* (lingonberry red) |
+| `cloud` | *Format error / malformed* (cloudberry ochre) |
+
+Light and dark themes use the same tokens. The status is always also written as text, so colour never carries meaning alone (WCAG 1.4.1).
+
 ## Algorithm
 
 Digits keep their value. Letters map to `A=10 … Z=38`, skipping multiples of 11. Each of the first 10 values is multiplied by 2⁰…2⁹, and the check digit is `sum mod 11`, where a remainder of 10 becomes `0`. Example: `CSQU305438` → sum 6,185 → **3**.
@@ -47,14 +61,14 @@ Only the category identifiers `U`, `J` and `Z` are accepted. The implementation 
 
 - **Security:** strict CSP with Trusted Types (no `innerHTML`, `eval` or inline code), SRI on every script and stylesheet, HTTP security headers (`public/_headers`), and no third-party resources. Production dependencies: `npm audit --omit=dev` → 0. Full control matrix, accepted risks and hosting details: **[SECURITY.md](SECURITY.md)**.
 - **Privacy:** no personal data is processed by the app. The GDPR notice is at [containercheck.app/legal](https://containercheck.app/legal).
-- **Accessibility:** targets WCAG 2.2 AA. Checked with axe-core (0 violations, light and dark), keyboard tests, 320 px reflow, and a print stylesheet.
+- **Accessibility:** targets WCAG 2.2 AA. Checked with axe-core (0 violations, light and dark), keyboard tests, 320 px reflow, and a print stylesheet. The colour combinations the UI uses meet AA contrast (4.5:1 for text, 3:1 for input borders).
 
 ## Tech stack
 
 | Layer | Choice |
 |---|---|
 | UI | HTML5 + vanilla JavaScript (ES modules, no framework) |
-| Styling | Tailwind CSS 4 (compiled), Inter + JetBrains Mono (self-hosted) |
+| Styling | Tailwind CSS 4 (compiled) with a custom Nordic palette, Inter + JetBrains Mono (self-hosted) |
 | Build | Vite 6 · vite-plugin-pwa · custom SRI plugin |
 | Hosting | Cloudflare Workers (static assets) at containercheck.app, built from Git · CI on GitHub Actions |
 
@@ -64,12 +78,13 @@ Only the category identifiers `U`, `J` and `Z` are accepted. The implementation 
 ├── legal.html               # Privacy policy, legal notice, accessibility contact
 ├── src/
 │   ├── main.js              # ISO 6346 logic, safe DOM rendering, single + bulk modes
-│   └── styles.css           # Tailwind entry, fonts, anti-framing rule
+│   └── styles.css           # Tailwind entry, fonts, Nordic palette, print styles, anti-framing rule
 ├── public/
 │   ├── _headers             # HTTP security headers served by Cloudflare (CSP, HSTS, XFO…)
 │   ├── robots.txt, sitemap.xml, og-image.png
 │   ├── security-init.js     # Anti-clickjacking + initial theme (runs before paint)
 │   └── favicon.svg / *.png / favicon.ico  # Logo and icons
+├── docs/images/             # README screenshots and the UI design mock-up
 ├── vite.config.js           # Tailwind, PWA, SRI plugin, dev-only CSP relaxation
 ├── wrangler.jsonc           # Cloudflare Worker: serve ./dist, no workers.dev / preview URLs
 ├── .github/workflows/
